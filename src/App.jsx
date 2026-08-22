@@ -19,7 +19,7 @@ function App() {
       <img 
         src={logo} 
         alt="Silverback Mobility Solution Logo" 
-        className="absolute top-12 left-1/2 -translate-x-1/2 w-64 sm:w-72 h-auto object-contain z-30 drop-shadow-2xl md:hidden" 
+        className="absolute top-[-20px] left-1/2 -translate-x-1/2 w-64 sm:w-72 h-auto object-contain z-30 drop-shadow-2xl md:hidden" 
       />
 
       {/* Grid container spanning full width to push text completely left */}
@@ -35,11 +35,12 @@ function App() {
           />
          
             
-          <div className="h-px w-16 sm:w-24 bg-gradient-to-r from-red-600 to-transparent mb-4 md:mb-5"></div>
+          <div className="hidden md:block h-px w-16 sm:w-24 bg-gradient-to-r from-red-600 to-transparent mb-4 md:mb-5"></div>
           
           <h3 className="text-xl sm:text-2xl md:text-3xl font-bold mb-2">
            Website Under Maintenance
           </h3>
+          <div className="md:hidden h-px w-16 sm:w-24 bg-gradient-to-r from-red-600 to-transparent mb-4 md:mb-5"></div>
           <p className="text-gray-400 text-base sm:text-lg md:text-xl leading-relaxed">
             We are currently upgrading our systems to provide you with an even better mobility experience. We'll be back shortly.
           </p>
