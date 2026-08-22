@@ -15,20 +15,30 @@ function App() {
       {/* Dark gradient overlay: Fade from bottom on mobile (text at bottom), horizontal fade on desktop */}
       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent md:bg-gradient-to-r md:from-black/95 md:via-black/70 md:to-transparent z-0"></div>
 
+      {/* Mobile Logo: Absolutely positioned at top center (outside glass box to avoid transform trapping) */}
+      <img 
+        src={logo} 
+        alt="Silverback Mobility Solution Logo" 
+        className="absolute top-12 left-1/2 -translate-x-1/2 w-64 sm:w-72 h-auto object-contain z-30 drop-shadow-2xl md:hidden" 
+      />
+
       {/* Grid container spanning full width to push text completely left */}
       <div className="z-10 w-full px-6 md:px-24 grid grid-cols-1 md:grid-cols-[45%_55%]">
         
         <div className="glass-effect rounded-2xl p-6 sm:p-8 md:p-12 shadow-2xl animate-fade-in-up w-full text-left border-l-4 border-l-red-600">
-          <img src={logo} alt="Silverback Mobility Solution Logo" className="w-56 md:w-80 -mb-2 md:-mb-4 h-auto object-contain -ml-1 relative z-10" />
           
-          <h2 className="text-lg sm:text-xl md:text-2xl font-light tracking-widest text-gray-300 mb-3 md:mb-4 uppercase">
-            Mobility Solution PVT LTD.
-          </h2>
-          
+          {/* Desktop Logo: Static inside the glass box */}
+          <img 
+            src={logo} 
+            alt="Silverback Mobility Solution Logo" 
+            className="hidden md:block w-80 -mb-4 h-auto object-contain -ml-1 relative z-30" 
+          />
+         
+            
           <div className="h-px w-16 sm:w-24 bg-gradient-to-r from-red-600 to-transparent mb-4 md:mb-5"></div>
           
           <h3 className="text-xl sm:text-2xl md:text-3xl font-bold mb-2">
-            Under Maintenance
+           Website Under Maintenance
           </h3>
           <p className="text-gray-400 text-base sm:text-lg md:text-xl leading-relaxed">
             We are currently upgrading our systems to provide you with an even better mobility experience. We'll be back shortly.
