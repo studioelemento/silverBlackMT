@@ -1,0 +1,615 @@
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+
+const ASSETS = '/assets/brand'
+const LINKEDIN = 'https://www.linkedin.com/company/silverback-mobility/'
+
+const messages = [
+  {
+    title: <>FIRST TIME IN THE WORLD</>,
+    subtitle: 'NOVELTY IN BATTERY EXCHANGE',
+    motif: 'battery',
+    backdrop: 'bike-silhouette-front.jpg',
+    imageAlt: 'Front view of the Silverback Neo Black motorcycle',
+  },
+  {
+    title: <>WE’RE CHANGING THE WAY THE WORLD THINKS ABOUT ELECTRIC VEHICLES.</>,
+    subtitle: '',
+    motif: 'current',
+    backdrop: 'bike-dark-room.jpg',
+    imageAlt: 'Silverback electric motorcycle in a dark showroom',
+  },
+  {
+    title: <>OUTDOOR COOLING FOR HOTTER CITIES</>,
+    subtitle: 'SMART MECHANICAL COOLING. SHADED SPACES. COOLER RIDES. A GREENER TOMORROW.',
+    motif: 'canopy',
+    backdrop: 'station-tree.webp',
+    imageAlt: 'Shaded Silverback mobility station with battery exchange cabinets',
+  },
+]
+
+function Wordmark() {
+  return (
+    <a className="wordmark" href="#top" aria-label="Silverback Mobility — back to start">
+      <img className="wordmark__mark" src={`${ASSETS}/logo-mark.png`} alt="" />
+      <img className="wordmark__logo" src={`${ASSETS}/logo-wordmark.png`} alt="Silverback" />
+    </a>
+  )
+}
+
+function Header() {
+  const headerRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const header = headerRef.current
+    if (!header) return
+
+    const root = document.documentElement
+    const updateHeaderHeight = () => {
+      root.style.setProperty('--site-header-height', `${header.getBoundingClientRect().height}px`)
+    }
+    updateHeaderHeight()
+
+    const observer = new ResizeObserver(updateHeaderHeight)
+    observer.observe(header, { box: 'border-box' })
+    return () => {
+      observer.disconnect()
+      root.style.removeProperty('--site-header-height')
+    }
+  }, [])
+
+  return (
+    <header className="site-header" ref={headerRef}>
+      <Wordmark />
+      <nav className="main-nav" aria-label="Main navigation">
+        <a href="#messages">VISION</a>
+        <a href="#station">ECOSYSTEM</a>
+        <a href="#vehicle-lineup">VEHICLES</a>
+        <a href="#fleet">FLEET</a>
+        <a href="#film">FILM</a>
+      </nav>
+      <a className="nav-cta" href="#connect">PARTNER WITH US <span aria-hidden="true">↗</span></a>
+    </header>
+  )
+}
+
+function Hero({
+  introKey,
+  introDone,
+  onSkip,
+}: {
+  introKey: number
+  introDone: boolean
+  onSkip: () => void
+}) {
+  return (
+    <section className={`hero${introDone ? ' hero--done' : ''}`} id="top" aria-label="Silverback cinematic introduction" onPointerMove={handleParallax}>
+      <a className="skip-link" href="#messages" onClick={onSkip}>Skip intro</a>
+      <a className="hero-logo" href="#messages" onClick={onSkip} aria-label="Silverback — Conquer Every Terrain">
+        <img src={`${ASSETS}/logo-alt.png`} alt="Silverback — Conquer Every Terrain" />
+      </a>
+      <div className="dream-room" key={introKey} aria-hidden="true">
+        <span className="dream-dawn" />
+        <div className="dream-window">
+          <img className="dream-view" src={`${ASSETS}/station-exterior.webp`} alt="" fetchPriority="high" />
+          <span className="dream-haze" />
+          <div className="dream-blinds">
+            {Array.from({ length: 11 }, (_, index) => <span key={index} style={{ '--i': index } as React.CSSProperties} />)}
+          </div>
+          <span className="dream-mullion dream-mullion--v" />
+          <span className="dream-mullion dream-mullion--h" />
+          <span className="dream-glare" />
+        </div>
+        <span className="dream-spill" />
+        <span className="eyelid eyelid--top" />
+        <span className="eyelid eyelid--bottom" />
+      </div>
+      <div className="hero-copy" aria-live="polite">
+        <a className="intro-scroll" href="#messages" onClick={onSkip} aria-label="Scroll to the next section">
+          <span aria-hidden="true" />
+        </a>
+        <span className="hero-copy__kicker">SOMEWHERE BETWEEN A DREAM AND TOMORROW</span>
+        <h1 data-text="GET READY">GET READY</h1>
+      </div>
+      <p className="hero-disclosure">AI-enhanced visual output. Original station design may vary by country specifications and deployment requirements.</p>
+      {introDone && <a className="intro-continue" href="#messages" onClick={onSkip}>ENTER THE EXPERIENCE ↓</a>}
+    </section>
+  )
+}
+
+function handleParallax(event: React.PointerEvent<HTMLElement>) {
+  if (event.pointerType === 'touch') return
+  setParallaxPosition(event.currentTarget, event.clientX, event.clientY)
+}
+
+function setParallaxPosition(element: HTMLElement, clientX: number, clientY: number) {
+  const rect = element.getBoundingClientRect()
+  const x = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width))
+  const y = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height))
+  element.style.setProperty('--mx', String(x * 2 - 1))
+  element.style.setProperty('--my', String(y * 2 - 1))
+}
+
+function SignalMark({ type }: { type: string }) {
+  if (type === 'battery') {
+    return (
+      <div className="signal signal--battery" aria-hidden="true">
+        <div className="signal__rail"><i /><i /><i /></div>
+        <div className="battery-outline"><span /><span /><span /><span /></div>
+        <div className="battery-port"><i /><i /><i /></div>
+      </div>
+    )
+  }
+  if (type === 'current') {
+    return (
+      <div className="signal signal--current" aria-hidden="true">
+        <div className="current-ring current-ring--one" />
+        <div className="current-ring current-ring--two" />
+        <div className="current-ring current-ring--three" />
+        <span className="current-core" />
+      </div>
+    )
+  }
+  return (
+    <div className="signal signal--canopy" aria-hidden="true">
+      <span className="canopy-roof" />
+      <span className="canopy-leg canopy-leg--left" />
+      <span className="canopy-leg canopy-leg--right" />
+      <span className="canopy-floor" />
+      <span className="canopy-air" />
+    </div>
+  )
+}
+
+function MessageSequence({
+  stageRef,
+  activeMessage,
+  setActiveMessage,
+  isTouching,
+  setIsTouching,
+}: {
+  stageRef: (node: HTMLDivElement | null) => void
+  activeMessage: number
+  setActiveMessage: (value: number) => void
+  isTouching: boolean
+  setIsTouching: (value: boolean) => void
+}) {
+  const swipeStart = useRef<{ id: number; x: number; y: number } | null>(null)
+  const sectionTouches = useRef(new Set<number>())
+  const endTouch = (event: React.TouchEvent<HTMLElement>) => {
+    for (const touch of Array.from(event.changedTouches)) {
+      sectionTouches.current.delete(touch.identifier)
+    }
+    setIsTouching(sectionTouches.current.size > 0)
+  }
+
+  return (
+    <section
+      className="messages-section"
+      id="messages"
+      aria-label="Three approved Silverback launch messages"
+      onTouchStartCapture={(event) => {
+        for (const touch of Array.from(event.changedTouches)) {
+          sectionTouches.current.add(touch.identifier)
+        }
+        setIsTouching(true)
+      }}
+      onTouchEndCapture={endTouch}
+      onTouchCancelCapture={endTouch}
+    >
+      <div className="messages-content">
+        <div className="messages-overline"><span>TRANSMISSION</span><i /><span>{String(activeMessage + 1).padStart(2, '0')} / 03</span></div>
+        <div
+          className="message-stages"
+          ref={stageRef}
+          aria-live={isTouching ? 'polite' : 'off'}
+          onPointerDown={(event) => {
+            if (!event.isPrimary || event.pointerType !== 'touch') return
+            swipeStart.current = { id: event.pointerId, x: event.clientX, y: event.clientY }
+          }}
+          onPointerUp={(event) => {
+            const start = swipeStart.current
+            if (!start || start.id !== event.pointerId) return
+            swipeStart.current = null
+            const x = event.clientX - start.x
+            const y = event.clientY - start.y
+            if (Math.abs(x) < 36 || Math.abs(x) < Math.abs(y) * 1.35) return
+            const next = activeMessage + (x < 0 ? 1 : -1)
+            if (next >= 0 && next < messages.length) setActiveMessage(next)
+          }}
+          onPointerCancel={() => { swipeStart.current = null }}
+        >
+          {messages.map((message, index) => (
+            <div
+              key={message.motif}
+              className={`message-stage message-stage--${message.motif}${index === activeMessage ? ' is-active' : ''}`}
+              aria-hidden={index !== activeMessage}
+            >
+              <div className="message-art">
+                <img className="message-backdrop" src={`${ASSETS}/${message.backdrop}`} alt={message.imageAlt} draggable={false} />
+                <span className="message-shade" aria-hidden="true" />
+              </div>
+              <SignalMark type={message.motif} />
+              <div className="message-copy">
+                <span className="message-copy__number">0{index + 1}</span>
+                <h2>{message.title}</h2>
+                {message.subtitle && <p>{message.subtitle}</p>}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="message-controls" role="group" aria-label="Choose launch message" onKeyDown={(event) => {
+          if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return
+          event.preventDefault()
+          const next = event.key === 'Home' ? 0 : event.key === 'End' ? 2 : (activeMessage + (event.key === 'ArrowRight' ? 1 : 2)) % 3
+          setActiveMessage(next)
+          event.currentTarget.querySelectorAll<HTMLButtonElement>('.message-step')[next]?.focus()
+        }}>
+          <button
+            type="button"
+            className="message-arrow message-arrow--previous"
+            disabled={activeMessage === 0}
+            onClick={() => setActiveMessage(activeMessage - 1)}
+            aria-label="Previous slide"
+          />
+          {messages.map((message, index) => (
+            <button
+              key={message.motif}
+              className={`message-step${index === activeMessage ? ' is-active' : ''}`}
+              onClick={() => setActiveMessage(index)}
+              aria-label={`Show approved message ${index + 1}`}
+              aria-pressed={index === activeMessage}
+            >
+              <span>0{index + 1}</span><i />
+            </button>
+          ))}
+          <button
+            type="button"
+            className="message-arrow message-arrow--next"
+            disabled={activeMessage === messages.length - 1}
+            onClick={() => setActiveMessage(activeMessage + 1)}
+            aria-label="Next slide"
+          />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function ImageDisclosure({ children }: { children: ReactNode }) {
+  return <p className="image-disclosure">{children}</p>
+}
+
+function StationReveal() {
+  const moveReveal = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (event.touches.length !== 1) return
+    const { clientX, clientY } = event.touches[0]
+    setParallaxPosition(event.currentTarget, clientX, clientY)
+  }
+
+  const resetReveal = (event: React.SyntheticEvent<HTMLDivElement>) => {
+    event.currentTarget.style.removeProperty('--mx')
+    event.currentTarget.style.removeProperty('--my')
+  }
+
+  return (
+    <section className="station-section" id="station" aria-labelledby="station-title">
+      <div className="section-heading station-heading">
+        <p className="eyebrow"><span /> THE INFRASTRUCTURE BEHIND THE RIDE</p>
+        <h2 id="station-title">ENERGY,<br /><em>IN MOTION.</em></h2>
+        <p className="section-deck">A connected mobility ecosystem, built around how the work actually moves.</p>
+      </div>
+      <figure className="station-figure reveal-on-scroll">
+        <div
+          className="station-image-wrap"
+          onPointerMove={handleParallax}
+          onPointerLeave={(event) => { if (event.pointerType !== 'touch') resetReveal(event) }}
+          onTouchStart={moveReveal}
+          onTouchMove={moveReveal}
+          onTouchEnd={resetReveal}
+          onTouchCancel={resetReveal}
+        >
+          <img className="station-blur" src={`${ASSETS}/station-interior.webp`} width={2400} height={1193} alt="Silverback mobility hub interior concept, shown as an illustrative render." loading="lazy" />
+          <img className="station-lens" src={`${ASSETS}/station-interior.webp`} alt="" aria-hidden="true" loading="lazy" />
+          <div className="station-spotlight" aria-hidden="true" />
+          <div className="station-image-grid" aria-hidden="true" />
+          <span className="image-corner image-corner--left">01 / ENERGY ACCESS</span>
+          <span className="image-corner image-corner--right">INFINITYX / STATION CONCEPT</span>
+        </div>
+        <p className="station-touch-hint">Swipe across the image to reveal details.</p>
+        <ImageDisclosure>AI-enhanced visual output. Original station design may vary by country specifications and deployment requirements.</ImageDisclosure>
+      </figure>
+      <div className="partner-and-cmf">
+        <div className="station-brand-copy">
+          <span className="micro-label">SILVERBACK MOBILITY</span>
+          <p>RUGGED BY DESIGN.<br /><span>READY FOR THE REAL WORLD.</span></p>
+        </div>
+        <div className="partner-lockup-wrap">
+          <span className="micro-label">ENERGY + MOBILITY PARTNERS</span>
+          <img className="partner-lockup" src={`${ASSETS}/partner-lockup.webp`} width={1500} height={500} alt="Approved InfinityX Solutions and SDA partner lockup" loading="lazy" />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const BIKES = [
+  { name: 'SBX V1', tag: 'FOUNDATION', x: 7.3 },
+  { name: 'SBX V2', tag: 'EVOLUTION', x: 21.9 },
+  { name: 'SBX V3', tag: 'EXPANSION', x: 34.2 },
+  { name: 'SBX V4', tag: 'REFINEMENT', x: 53.3 },
+  { name: 'SBX V5', tag: 'MATURITY', x: 68 },
+  { name: 'SBXG', tag: 'SHADOW BIKE', x: 86.9 },
+]
+
+function ElectricLineup() {
+  const [active, setActive] = useState<number | null>(null)
+  // Image is zoomed 1.07x from the horizontal centre; map bike positions accordingly.
+  const pos = (x: number) => 50 + (x - 50) * 1.07
+  const pick = (clientX: number, rect: DOMRect) => {
+    const x = ((clientX - rect.left) / rect.width) * 100
+    let best = 0
+    BIKES.forEach((bike, index) => { if (Math.abs(pos(bike.x) - x) < Math.abs(pos(BIKES[best].x) - x)) best = index })
+    return best
+  }
+  const bike = active === null ? null : BIKES[active]
+  return (
+    <div
+      id="vehicle-lineup"
+      className={`evolution-zoom__frame electric${active === null ? '' : ' is-live'}`}
+      style={bike ? ({ '--bx': `${pos(bike.x)}%` } as React.CSSProperties) : undefined}
+      onPointerMove={(event) => { handleParallax(event); setActive(pick(event.clientX, event.currentTarget.getBoundingClientRect())) }}
+      onPointerLeave={() => setActive(null)}
+      onKeyDown={(event) => {
+        if (event.key === 'ArrowRight') setActive((current) => Math.min(5, (current ?? -1) + 1))
+        if (event.key === 'ArrowLeft') setActive((current) => Math.max(0, (current ?? 6) - 1))
+      }}
+      tabIndex={0}
+      role="group"
+      aria-label="Silverback evolution lineup. Use arrow keys to move through the six bikes."
+    >
+      <img src={`${ASSETS}/evolution-lineup.webp`} alt="Silverback motorcycle evolution lineup, SBX V1 to SBX V5 and SBXG" loading="lazy" />
+      <span className="electric-dim" aria-hidden="true" />
+      <span className="electric-glow" aria-hidden="true" />
+      <span className="electric-scan" aria-hidden="true" key={`scan-${active}`} />
+      <svg className="electric-bolt" key={`bolt-${active}`} viewBox="0 0 60 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M30 0 L22 48 L36 62 L18 118 L34 130 L24 200" />
+        <path className="electric-bolt__echo" d="M30 0 L38 40 L26 70 L40 110 L28 150 L34 200" />
+      </svg>
+      <span className="electric-rail" aria-hidden="true"><i /></span>
+      {BIKES.map((item, index) => (
+        <span key={item.name} className={`electric-node${active === index ? ' is-on' : ''}`} style={{ left: `${pos(item.x)}%` }} aria-hidden="true" />
+      ))}
+      <span className="electric-chip" aria-live="polite">{bike ? <><b>{bike.name}</b> · {bike.tag}</> : 'MOVE ACROSS THE LINEUP'}</span>
+    </div>
+  )
+}
+
+function CursorFx({ disabled }: { disabled: boolean }) {
+  const dot = useRef<HTMLSpanElement>(null)
+  const ring = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    if (disabled || !window.matchMedia('(pointer: fine)').matches) return
+    document.documentElement.classList.add('has-cursor-fx')
+    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, frame = 0
+    const move = (event: PointerEvent) => {
+      x = event.clientX; y = event.clientY
+      const target = event.target as HTMLElement
+      ring.current?.classList.toggle('is-hover', !!target.closest('a, button, [role="group"]'))
+      const magnet = target.closest<HTMLElement>('.nav-cta, .message-step, .qr-action, .hero-logo, .closing-footer button')
+      document.querySelectorAll<HTMLElement>('.is-magnet').forEach((node) => { if (node !== magnet) { node.classList.remove('is-magnet'); node.style.translate = '' } })
+      if (magnet) {
+        const rect = magnet.getBoundingClientRect()
+        magnet.classList.add('is-magnet')
+        magnet.style.translate = `${(x - rect.left - rect.width / 2) * .25}px ${(y - rect.top - rect.height / 2) * .35}px`
+      }
+    }
+    const down = () => ring.current?.classList.add('is-down')
+    const up = () => ring.current?.classList.remove('is-down')
+    const tick = () => {
+      rx += (x - rx) * .18; ry += (y - ry) * .18
+      if (dot.current) dot.current.style.transform = `translate(${x}px, ${y}px)`
+      if (ring.current) ring.current.style.transform = `translate(${rx}px, ${ry}px)`
+      frame = requestAnimationFrame(tick)
+    }
+    addEventListener('pointermove', move)
+    addEventListener('pointerdown', down)
+    addEventListener('pointerup', up)
+    frame = requestAnimationFrame(tick)
+    return () => {
+      cancelAnimationFrame(frame)
+      removeEventListener('pointermove', move)
+      removeEventListener('pointerdown', down)
+      removeEventListener('pointerup', up)
+      document.documentElement.classList.remove('has-cursor-fx')
+    }
+  }, [disabled])
+  if (disabled) return null
+  return <><span className="cursor-ring" ref={ring} aria-hidden="true" /><span className="cursor-dot" ref={dot} aria-hidden="true" /></>
+}
+
+function Evolution() {
+  return (
+    <section className="evolution-section" id="evolution" aria-labelledby="evolution-title">
+      <div className="evolution-heading">
+        <div>
+          <p className="eyebrow"><span /> THE MACHINE · SOFT LAUNCH</p>
+          <h2 id="evolution-title">STILL IN<br /><em>THE SHADOWS.</em></h2>
+        </div>
+        <p className="evolution-deck">Only the outline for now.<br />The full reveal is coming.</p>
+      </div>
+      <figure className="evolution-figure evolution-zoom reveal-on-scroll">
+        <ElectricLineup />
+        <ImageDisclosure>AI-enhanced visual output. Final vehicle appearance, specification and configuration may vary by country requirements.</ImageDisclosure>
+      </figure>
+      <div className="variants">
+        <div className="variants-stage" onPointerMove={handleParallax}>
+          <img className="variants-shadow" src={`${ASSETS}/variants-cutout.webp`} alt="Three Silverback motorcycle variants shown only as silhouettes" loading="lazy" />
+          <span className="variants-label">MORE VARIANTS · OUTLINES ONLY</span>
+        </div>
+        <ImageDisclosure>AI-enhanced visual output. Final vehicle appearance, specification and configuration may vary by country requirements.</ImageDisclosure>
+      </div>
+      <div className="evolution-index"><span>SBX / CLASSIFIED</span><i /><span>BUILT FOR THE WORK</span></div>
+    </section>
+  )
+}
+
+const b2bPath = [
+  { n: '01', title: 'PRODUCT', text: 'Vehicles designed around real working conditions.' },
+  { n: '02', title: 'APPLICATION', text: 'Use cases built around commercial movement.' },
+  { n: '03', title: 'ENERGY', text: 'Battery exchange and station access as one system.' },
+  { n: '04', title: 'FLEET / SERVICE', text: 'A connected view of vehicles, energy and support.' },
+  { n: '05', title: 'PROOF', text: 'Deployment information, requirements and next steps.' },
+]
+
+function FleetSection() {
+  return (
+    <section className="fleet-section" id="fleet" aria-labelledby="fleet-title">
+      <p className="eyebrow"><span /> FOR THE PEOPLE WHO KEEP CITIES MOVING</p>
+      <div className="fleet-heading">
+        <h2 id="fleet-title">BUILT AROUND<br /><em>THE WORK.</em></h2>
+        <p>For e-commerce and quick-commerce businesses, delivery operators, fleet owners and strategic mobility partners.</p>
+      </div>
+      <div className="b2b-path">
+        {b2bPath.map((item) => (
+          <article className="b2b-card" key={item.n} id={item.title === 'PRODUCT' ? 'product' : item.title === 'APPLICATION' ? 'application' : item.title === 'ENERGY' ? 'energy' : item.title === 'PROOF' ? 'proof' : 'service'}>
+            <span className="b2b-card__number">{item.n}</span>
+            <i className="b2b-card__line" />
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <p className="claim-note">Product specifications and market configurations are subject to confirmation for each deployment. No unverified range, uptime, savings or performance figures are presented here.</p>
+    </section>
+  )
+}
+
+function VisionFilm() {
+  return <section className="vision-film" aria-labelledby="film-title">
+    <div className="film-heading"><div><p className="eyebrow"><span /> INSIDE SILVERBACK</p><h2 id="film-title">SEE THE<br /><em>VISION.</em></h2></div></div>
+    <div className="film-shell" id="film">
+      <div className="film-bar"><span><i /> THE VISION · ORIGIN STORY</span><span>SILVERBACK MOBILITY</span></div>
+      <div className="film-frame">
+        <iframe className="film-embed" src="https://www.youtube.com/embed/kD334SGhTxo?rel=0&modestbranding=1&playsinline=1" title="Silverback Mobility — the vision, origin story" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+        <span className="film-corner film-corner--tl" /><span className="film-corner film-corner--tr" /><span className="film-corner film-corner--bl" /><span className="film-corner film-corner--br" />
+      </div>
+      <div className="film-bar film-bar--bottom"><span>CHAPTER 01</span><span>CONQUER EVERY TERRAIN</span></div>
+    </div>
+  </section>
+}
+
+function Closing({ onReplay }: { onReplay: () => void }) {
+  return (
+    <footer className="closing-section" id="connect">
+      <div className="closing-rule" aria-hidden="true"><i /><i /><span /></div>
+      <div className="closing-title-lockup">
+        <Wordmark />
+        <p className="closing-edition">MOBILITY / ENERGY / FLEET</p>
+      </div>
+      <h2>CONQUER<br /><em>EVERY TERRAIN.</em></h2>
+      <div className="closing-bottom">
+        <div className="closing-partners">
+          <span className="micro-label">IN COLLABORATION WITH</span>
+          <img src={`${ASSETS}/partner-lockup.webp`} alt="InfinityX Solutions and SDA" loading="lazy" />
+          <p>Connected energy. Purpose-built mobility.</p>
+        </div>
+        <a className="qr-action" href={LINKEDIN} target="_blank" rel="noreferrer">
+          <span className="qr-frame"><img src={`${ASSETS}/linkedin-qr.png`} alt="" loading="lazy" /></span>
+          <span className="qr-copy"><strong>SCAN TO KNOW MORE <b aria-hidden="true">↗</b></strong><small>Explore Silverback Mobility on LinkedIn</small></span>
+        </a>
+      </div>
+      <div className="closing-legal">© 2026 Silverback Mobility. All rights reserved. Developed by Studio Elemento.</div>
+      <div className="closing-footer"><span>SILVERBACK MOBILITY</span><span>BUILT FOR THE WORLD</span><button onClick={onReplay}>REPLAY INTRO ↑</button></div>
+    </footer>
+  )
+}
+
+export default function App() {
+  const [introKey, setIntroKey] = useState(0)
+  const [introDone, setIntroDone] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(false)
+  const [activeMessage, setActiveMessage] = useState(0)
+  const [messagesVisible, setMessagesVisible] = useState(false)
+  const [isTouching, setIsTouching] = useState(false)
+  const messagesRef = useRef<HTMLElement | null>(null)
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setReducedMotion(media.matches)
+    update()
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [])
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setIntroDone(true)
+      return
+    }
+    setIntroDone(false)
+    const timeout = window.setTimeout(() => setIntroDone(true), 6900)
+    return () => window.clearTimeout(timeout)
+  }, [introKey, reducedMotion])
+
+  const setMessagesNode = useCallback((node: HTMLElement | null) => {
+    messagesRef.current = node
+  }, [])
+
+  useEffect(() => {
+    const node = messagesRef.current
+    if (!node) return
+    const observer = new IntersectionObserver(([entry]) => setMessagesVisible(entry.intersectionRatio >= 0.45), { threshold: 0.45 })
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!messagesVisible || isTouching) return
+    const timeout = window.setTimeout(() => setActiveMessage((activeMessage + 1) % messages.length), 3000)
+    return () => window.clearTimeout(timeout)
+  }, [activeMessage, messagesVisible, isTouching])
+
+  const skipIntro = useCallback(() => {
+    setIntroDone(true)
+    document.getElementById('messages')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' })
+  }, [reducedMotion])
+
+  const replayIntro = useCallback(() => {
+    setIntroDone(false)
+    setActiveMessage(0)
+    setIntroKey((current) => current + 1)
+    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })
+  }, [reducedMotion])
+
+  useEffect(() => {
+    const nodes = document.querySelectorAll<HTMLElement>('.reveal-on-scroll')
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      nodes.forEach((node) => node.classList.add('is-visible'))
+      return
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0, rootMargin: "0px 0px 15% 0px" })
+    nodes.forEach((node) => observer.observe(node))
+    return () => observer.disconnect()
+  }, [reducedMotion])
+
+  return (
+    <main className="silverback-app">
+      <CursorFx disabled={reducedMotion} />
+      <Hero introKey={introKey} introDone={introDone} onSkip={skipIntro} />
+      <Header />
+      <MessageSequence stageRef={setMessagesNode} activeMessage={activeMessage} setActiveMessage={setActiveMessage} isTouching={isTouching} setIsTouching={setIsTouching} />
+      <StationReveal />
+      <Evolution />
+      <FleetSection />
+      <VisionFilm />
+      <Closing onReplay={replayIntro} />
+    </main>
+  )
+}
