@@ -6,7 +6,7 @@ const LINKEDIN = 'https://www.linkedin.com/company/silverback-mobility/'
 const messages = [
   {
     title: <>FIRST TIME IN THE WORLD</>,
-    subtitle: 'NOVELTY IN BATTERY EXCHANGE',
+    subtitle: 'NOVELTY IN BATTERY CELL EXCHANGE',
     motif: 'battery',
     backdrop: 'bike-silhouette-front.jpg',
     imageAlt: 'Front view of the Silverback Neo Black motorcycle',
@@ -20,7 +20,7 @@ const messages = [
   },
   {
     title: <>OUTDOOR COOLING FOR HOTTER CITIES</>,
-    subtitle: 'SMART MECHANICAL COOLING. SHADED SPACES. COOLER RIDES. A GREENER TOMORROW.',
+    subtitle: '',
     motif: 'canopy',
     backdrop: 'station-tree.webp',
     imageAlt: 'Shaded Silverback mobility station with battery exchange cabinets',
