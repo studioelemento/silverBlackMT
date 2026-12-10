@@ -582,6 +582,21 @@ function Closing({ onReplay }: { onReplay: () => void }) {
         <p className="closing-edition">MOBILITY / ENERGY / FLEET</p>
       </div>
       <h2>CONQUER<br /><em>EVERY TERRAIN.</em></h2>
+      <section className="closing-contact" aria-labelledby="closing-contact-title">
+        <div>
+          <h3 id="closing-contact-title" className="eyebrow">LET’S BUILD THE NEXT CHAPTER</h3>
+          <p>Fleet conversations. Energy partnerships.<br />A direct line to Silverback.</p>
+        </div>
+        <div className="closing-contact-links">
+          <a className="closing-email" href="mailto:info@silverbackev.com?subject=Silverback%20Mobility%20partnership%20enquiry">
+            info@silverbackev.com <span aria-hidden="true">↗</span>
+          </a>
+          <p>Opens your email app.</p>
+          <a href="https://www.silverbackev.com/" target="_blank" rel="noreferrer">
+            Visit the corporate website <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
       <div className="closing-bottom">
         <div className="closing-partners">
           <span className="micro-label">IN COLLABORATION WITH</span>

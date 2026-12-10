@@ -229,6 +229,23 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--sb-green); outl
 .wordmark--compact .wordmark__tagline { margin-top: .45rem; font-size: .7rem; letter-spacing: .25em; }
 .closing-edition { margin: 0; color: var(--sb-grey); font-size: .59rem; letter-spacing: .16em; }
 .closing-section h2 { max-width: 13ch; margin: clamp(2rem, 4vw, 4rem) 0 clamp(3.5rem, 7vw, 6rem); }
+.closing-contact {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, .8fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--sb-line);
+}
+.closing-contact .eyebrow { margin-bottom: .75rem; }
+.closing-contact p { color: var(--sb-grey); font-size: .95rem; line-height: 1.75; }
+.closing-contact-links { min-width: 0; justify-self: end; }
+.closing-contact-links a { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; font-size: .85rem; text-decoration: underline; text-underline-offset: .25em; }
+.closing-contact-links .closing-email { color: var(--sb-green); font: 600 clamp(1.25rem, 2.2vw, 1.75rem)/1.2 'Gemunu Libre', sans-serif; overflow-wrap: anywhere; }
+.closing-contact-links p { font-size: .75rem; }
+@media (max-width: 640px) {
+  .closing-contact { grid-template-columns: minmax(0, 1fr); }
+  .closing-contact-links { justify-self: start; }
+}
 .closing-bottom { display: grid; grid-template-columns: 1fr minmax(260px, .8fr); align-items: end; gap: 3rem; padding: 2.2rem 0; border-top: 1px solid var(--sb-line); border-bottom: 1px solid var(--sb-line); }
 .closing-partners { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
 .closing-partners img { display: block; width: min(100%, 600px); max-height: 118px; object-fit: contain; object-position: left center; }
