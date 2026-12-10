@@ -84,8 +84,8 @@ function Hero({
   const [imageFailed, setImageFailed] = useState(false)
   return (
     <section className={`hero${introDone ? ' hero--done' : ''}`} id="top" aria-label="Silverback cinematic introduction" onPointerMove={handleParallax}>
-      <a className="skip-link" href="#redefining" onClick={onSkip}>Skip intro</a>
-      <a className="hero-logo" href="#redefining" aria-label="Silverback — Conquer Every Terrain">
+      <a className="skip-link" href="#messages" onClick={onSkip}>Skip intro</a>
+      <a className="hero-logo" href="#messages" aria-label="Silverback — Conquer Every Terrain">
         <img src={`${ASSETS}/logo-alt.png`} alt="Silverback — Conquer Every Terrain" />
       </a>
       <a href="#fleet" className="hero-corner" aria-label="Silverback — explore fleet partnerships">
@@ -113,7 +113,7 @@ function Hero({
           <p className="hero-tagline">Somewhere between a dream and tomorrow.</p>
           <h1>GET READY<span>.</span></h1>
           <p className="hero-deck">Refresh, Energise and Swap in under 5 minutes.</p>
-          <a className="hero-action" href="#redefining" onClick={onSkip}>Explore the concept <span aria-hidden="true">↓</span></a>
+          <a className="hero-action" href="#messages" onClick={onSkip}>Explore the concept <span aria-hidden="true">↓</span></a>
         </div>
         <div className="hero-meta">
           <p><span aria-hidden="true" /> 01 / THE MOBILITY HUB</p>
@@ -290,68 +290,6 @@ function ImageDisclosure({ children }: { children: ReactNode }) {
 function SafeImage({ src, alt, className, eager = false }: { src: string; alt: string; className?: string; eager?: boolean }) {
   const [failed, setFailed] = useState(false)
   return failed ? <svg className={className} viewBox="0 0 800 450" role="img" aria-label={alt || 'Silverback visual'}><rect width="800" height="450" fill="#11160c" /><path d="M0 380 800 160M0 410 800 190" stroke="#b2f728" strokeWidth="2" /></svg> : <img src={src} alt={alt} className={className} loading={eager ? 'eager' : 'lazy'} onError={() => setFailed(true)} />
-}
-
-const THEMES = [
-  { name: 'THE RIDE', detail: 'An electric two-wheeler concept for the people making deliveries, shift after shift.' },
-  { name: 'THE DELIVERY EXPERIENCE', detail: 'A bike built around a working day: picking up orders, carrying them and making the next stop.' },
-  { name: 'THE PIT STOP', detail: 'A place for riders to exchange a battery and get back to their route.', scene: 'station-exterior.webp' },
-  { name: 'WELFARE', detail: 'Shade and cooler places to take a break between deliveries.', scene: 'station-tree.webp' },
-  { name: 'CARE', detail: 'Bring vehicles, battery access and day-to-day support into the same fleet conversation.', scene: 'station-interior.webp' },
-]
-
-// Exterior edges only: no internal surfaces, branding, or product details.
-const sketchPaths = [
-  'M31 159 Q13 172 25 199 Q41 225 85 221 Q112 219 117 202 M48 159 Q53 161 61 164 M60 163 L77 119 Q82 110 95 103 L117 80 M106 83 Q119 70 132 68 M113 71 Q109 55 115 41 Q120 33 116 24 Q118 15 126 12 Q133 31 120 37 M111 103 Q126 91 141 95 Q168 98 194 119 Q208 133 225 130 Q254 127 281 120 Q311 112 347 122 Q361 126 369 145 M366 151 Q358 156 348 158 M345 163 Q362 173 363 191 Q363 206 349 213 M233 182 Q258 188 285 180',
-  'M38 167 A36 36 0 1 0 106 181 M57 155 Q77 144 97 160 M70 186 L110 105 Q124 87 135 83 L150 79 M125 79 Q130 70 132 56 Q126 51 133 42 Q141 32 144 44 L142 53 Q137 55 136 61 M124 113 Q140 97 157 99 Q178 101 202 114 Q216 123 219 130 Q240 137 275 127 L291 117 L350 116 M295 113 V52 Q295 48 299 48 L352 46 Q357 46 357 51 V108 M351 122 Q370 135 380 157 M377 171 A36 36 0 1 1 308 164 M117 190 Q138 204 190 203',
-]
-
-function BikeSketch({ view }: { view: number }) {
-  return (
-    <svg className="theme-sketch" viewBox="0 0 400 240" role="img" aria-label={view ? 'Electric delivery bike outer silhouette' : 'Electric bike outer silhouette'}>
-      <path className="sketch-base" d={sketchPaths[view]} />
-      <path className="sketch-charge" pathLength="1" d={sketchPaths[view]} />
-    </svg>
-  )
-}
-
-function Redefining() {
-  const [selected, setSelected] = useState(0)
-  const theme = THEMES[selected]
-  return (
-    <section className="themes-section" id="redefining" aria-labelledby="themes-title">
-      <div className="themes-stage">
-        <div key={selected} className={`themes-art${theme.scene ? '' : ' themes-art--sketch'}`}>
-          {theme.scene ? <SafeImage src={`${ASSETS}/${theme.scene}`} alt="" className="h-full w-full object-cover" eager /> : <BikeSketch view={selected} />}
-        </div>
-        <div className="themes-copy">
-          <p className="eyebrow"><span /> ELECTRIC DELIVERY FLEETS</p>
-          <h2 id="themes-title">REDEFINING</h2>
-          <div aria-live="polite" className="theme-description">
-            <h3>{theme.name}</h3>
-            <p>{theme.detail}</p>
-          </div>
-          <a className="themes-link" href="#fleet">Explore fleet partnerships <span aria-hidden="true">↗</span></a>
-        </div>
-        <span className="themes-counter" aria-hidden="true">0{selected + 1} / 05</span>
-      </div>
-      <div className="themes-controls" role="group" aria-label="Explore five fleet themes" onKeyDown={(event) => {
-        const offsets = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
-        if (!(event.key in offsets) && event.key !== 'Home' && event.key !== 'End') return
-        event.preventDefault()
-        const next = event.key === 'Home' ? 0 : event.key === 'End' ? THEMES.length - 1 : (selected + offsets[event.key as keyof typeof offsets] + THEMES.length) % THEMES.length
-        setSelected(next)
-        event.currentTarget.querySelectorAll('button')[next]?.focus()
-      }}>
-        {THEMES.map(({ name }, index) => (
-          <button key={name} type="button" onClick={() => setSelected(index)} aria-pressed={selected === index}>
-            <span aria-hidden="true">0{index + 1}</span>{name}
-          </button>
-        ))}
-      </div>
-      <ImageDisclosure>AI-enhanced visual output. Original design may vary by country specifications and deployment requirements.</ImageDisclosure>
-    </section>
-  )
 }
 
 function StationReveal() {
@@ -692,7 +630,6 @@ export default function App() {
     <main className="silverback-app">
       <CursorFx disabled={reducedMotion} />
       <Hero introKey={introKey} introDone={introDone} onSkip={skipIntro} />
-      <Redefining />
       <Header />
       <MessageSequence stageRef={setMessagesNode} activeMessage={activeMessage} setActiveMessage={setActiveMessage} isTouching={isTouching} setIsTouching={setIsTouching} />
       <StationReveal />
