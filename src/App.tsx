@@ -109,10 +109,17 @@ function Hero({
       <div className="hero-scrim" aria-hidden="true" />
       <div className="hero-content">
         <div className="hero-copy">
-          <p className="eyebrow"><span /> SILVERBACK MOBILITY</p>
-          <p className="hero-tagline">Somewhere between a dream and tomorrow.</p>
+          <p className="eyebrow"><span /> Somewhere between a dream and tomorrow.</p>
+          {/* <p className="hero-tagline">Somewhere between a dream and tomorrow.</p> */}
           <h1>GET READY<span>.</span></h1>
           <p className="hero-deck">Refresh, Energise and Swap in under 5 minutes.</p>
+          <img
+            className="hero-partner-lockup"
+            src={`${ASSETS}/partner-lockup.webp`}
+            width={1500}
+            height={500}
+            alt="Partnered by InfinityX Solutions and SDA"
+          />
           <a className="hero-action" href="#messages" onClick={onSkip}>Explore the concept <span aria-hidden="true">↓</span></a>
         </div>
         <div className="hero-meta">
@@ -329,9 +336,9 @@ function StationReveal() {
           <span className="image-corner image-corner--right">INFINITYX / STATION CONCEPT</span>
         </div>
         <p className="station-touch-hint">Swipe across the image to reveal details.</p>
-        <ImageDisclosure>AI-enhanced visual output. Original station design may vary by country specifications and deployment requirements.</ImageDisclosure>
+        {/* <ImageDisclosure>AI-enhanced visual output. Original station design may vary by country specifications and deployment requirements.</ImageDisclosure> */}
       </figure>
-      <div className="partner-and-cmf">
+      {/* <div className="partner-and-cmf">
         <div className="station-brand-copy">
           <span className="micro-label">SILVERBACK MOBILITY</span>
           <p>RUGGED BY DESIGN.<br /><span>READY FOR THE REAL WORLD.</span></p>
@@ -340,7 +347,7 @@ function StationReveal() {
           <span className="micro-label">ENERGY + MOBILITY PARTNERS</span>
           <img className="partner-lockup" src={`${ASSETS}/partner-lockup.webp`} width={1500} height={500} alt="Approved InfinityX Solutions and SDA partner lockup" loading="lazy" />
         </div>
-      </div>
+      </div> */}
     </section>
   )
 }
@@ -448,7 +455,7 @@ function Evolution() {
           <p className="eyebrow"><span /> THE MACHINE · SOFT LAUNCH</p>
           <h2 id="evolution-title">STILL IN<br /><em>THE SHADOWS.</em></h2>
         </div>
-        <p className="evolution-deck">Only the outline for now.<br />The full reveal is coming.</p>
+        <p className="evolution-deck">The full reveal is coming.</p>
       </div>
       <figure className="evolution-figure evolution-zoom reveal-on-scroll">
         <ElectricLineup />
