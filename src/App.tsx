@@ -645,5 +645,6 @@ export default function App() {
       <VisionFilm />
       <Closing onReplay={replayIntro} />
     </main>
+    
   )
 }
